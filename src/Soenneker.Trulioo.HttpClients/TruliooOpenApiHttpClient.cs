@@ -11,7 +11,6 @@ using Soenneker.Utils.HttpClientCache.Abstract;
 
 namespace Soenneker.Trulioo.HttpClients;
 
-/// <inheritdoc cref="ITruliooOpenApiHttpClient" />
 public sealed class TruliooOpenApiHttpClient : ITruliooOpenApiHttpClient
 {
     private readonly IHttpClientCache _httpClientCache;
@@ -47,9 +46,6 @@ public sealed class TruliooOpenApiHttpClient : ITruliooOpenApiHttpClient
         }, cancellationToken);
     }
 
-    /// <summary>
-    /// Releases resources used by the current instance.
-    /// </summary>
     private static string CreateCacheKey()
     {
         Span<byte> bytes = stackalloc byte[16];
@@ -62,10 +58,6 @@ public sealed class TruliooOpenApiHttpClient : ITruliooOpenApiHttpClient
         _httpClientCache.RemoveSync(_cacheKey);
     }
 
-    /// <summary>
-    /// Asynchronously releases resources used by the current instance.
-    /// </summary>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public ValueTask DisposeAsync()
     {
         return _httpClientCache.Remove(_cacheKey);
