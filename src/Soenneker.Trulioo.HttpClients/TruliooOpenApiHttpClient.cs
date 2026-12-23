@@ -8,6 +8,7 @@ using Soenneker.Dtos.HttpClientOptions;
 using Soenneker.Extensions.Configuration;
 using Soenneker.Trulioo.HttpClients.Abstract;
 using Soenneker.Utils.HttpClientCache.Abstract;
+using Soenneker.Utils.HttpClientCache;
 
 namespace Soenneker.Trulioo.HttpClients;
 
@@ -15,7 +16,7 @@ public sealed class TruliooOpenApiHttpClient : ITruliooOpenApiHttpClient
 {
     private readonly IHttpClientCache _httpClientCache;
     private readonly IConfiguration _config;
-    private readonly string _cacheKey = CreateCacheKey();
+    private readonly string _cacheKey = HttpClientCacheKey.Create();
 
     private static readonly Uri _prodBaseAddress = new("https://verification.trulioo.com/");
 
@@ -44,13 +45,6 @@ public sealed class TruliooOpenApiHttpClient : ITruliooOpenApiHttpClient
                 }
             };
         }, cancellationToken);
-    }
-
-    private static string CreateCacheKey()
-    {
-        Span<byte> bytes = stackalloc byte[16];
-        Guid.NewGuid().TryWriteBytes(bytes);
-        return System.Buffers.Text.Base64Url.EncodeToString(bytes);
     }
 
     public void Dispose()
